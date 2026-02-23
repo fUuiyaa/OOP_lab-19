@@ -1,0 +1,12 @@
+package com.example.chatsapp.repository;
+
+import com.example.chatsapp.model.UserModel;
+
+import java.util.UUID;
+
+public interface UserRepository {
+    UUID addUser(String username);
+    UserModel getUserByID(UUID id);
+
+
+}
