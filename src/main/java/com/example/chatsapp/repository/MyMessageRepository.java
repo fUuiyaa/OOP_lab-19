@@ -3,7 +3,6 @@ package com.example.chatsapp.repository;
 import com.example.chatsapp.model.MessageModel;
 import com.example.chatsapp.model.UserModel;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -28,7 +27,7 @@ public class MyMessageRepository implements MessageRepository {
         if (userModel == null) {
             return false;
         }
-        MessageModel messageModel = new MessageModel(UUID.randomUUID(), userModel, message);
+        MessageModel messageModel = new MessageModel(UUID.randomUUID(), userModel, message, false);
         messages.add(messageModel);
         return true;
     }
@@ -45,7 +44,7 @@ public class MyMessageRepository implements MessageRepository {
         if (messageModel == null) {
             return false;
         }
-        messages.remove(messageModel);
+        messageModel.setDeleted(true);
         return true;
     }
 
@@ -58,4 +57,41 @@ public class MyMessageRepository implements MessageRepository {
         }
         return null;
     }
+
+    @Override
+    public List<MessageModel> searchMessages(String filter) {
+        List<MessageModel> result = new ArrayList<>();
+
+        for (MessageModel messageModel : messages) {
+            if (!messageModel.isDeleted() &&
+                messageModel.getMessage().toLowerCase().contains(filter.toLowerCase())) {
+                result.add(messageModel);
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public boolean editMessage(UUID userID, UUID messageID, String newMessage) {
+        UserModel userModel = userRepository.getUserByID(userID);
+        if (userModel == null) {
+            return false;
+        }
+
+        MessageModel messageModel = getMessage(messageID);
+
+        if (messageModel == null ) {
+            return false;
+        }
+
+        // Ensure owner edits only their message
+        if (!messageModel.getUser().getUserID().equals(userID)) {
+            return false;
+        }
+
+        messageModel.setMessage(newMessage);
+        return true;
+    }
+
+
 }

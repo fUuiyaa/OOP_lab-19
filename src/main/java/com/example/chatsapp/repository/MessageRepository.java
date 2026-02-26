@@ -11,4 +11,6 @@ public interface MessageRepository {
     boolean deleteMessage(UUID userID, UUID messageID);
 
     MessageModel getMessage(UUID messageID);
+    List<MessageModel> searchMessages(String filter);
+    boolean editMessage(UUID userID, UUID messageID, String newMessage);
 }
