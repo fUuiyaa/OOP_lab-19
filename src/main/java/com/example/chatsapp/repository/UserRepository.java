@@ -7,6 +7,8 @@ import java.util.UUID;
 public interface UserRepository {
     UUID addUser(String username);
     UserModel getUserByID(UUID id);
-
+    int getUserCount();
+    void increaseUserCount();
+    void decreaseUserCount();
 
 }

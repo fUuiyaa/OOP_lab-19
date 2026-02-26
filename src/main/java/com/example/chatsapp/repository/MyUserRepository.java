@@ -9,6 +9,7 @@ import java.util.*;
 @Repository
 public class MyUserRepository implements UserRepository{
     private final Map<UUID, UserModel> users = new HashMap<>();
+    private int userCount = 0;
 
     @Override
     public UUID addUser(String username) {
@@ -20,6 +21,21 @@ public class MyUserRepository implements UserRepository{
     @Override
     public UserModel getUserByID(UUID id) {
         return users.get(id);
+    }
+
+    @Override
+    public int getUserCount() {
+        return userCount;
+    }
+
+    @Override
+    public void increaseUserCount() {
+        userCount++;
+    }
+
+    @Override
+    public void decreaseUserCount() {
+        userCount--;
     }
 
 }

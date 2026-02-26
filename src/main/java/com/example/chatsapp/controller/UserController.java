@@ -5,10 +5,7 @@ import com.example.chatsapp.dto.CreateUser;
 import com.example.chatsapp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.apache.catalina.User;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -21,6 +18,11 @@ public class UserController {
     @PostMapping("/add")
     public UUID addUser(@RequestBody CreateUser createUser){
         return userRepository.addUser(createUser.getUsername());
+    }
+
+    @GetMapping("/user-number")
+    public int getUserNumber(){
+        return userRepository.getUserCount();
     }
 
 }
