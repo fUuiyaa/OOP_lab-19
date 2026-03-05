@@ -2,11 +2,12 @@ package com.example.chatsapp.controller;
 
 
 import com.example.chatsapp.dto.CreateUser;
+import com.example.chatsapp.model.UserModel;
 import com.example.chatsapp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.apache.catalina.User;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Set;
 import java.util.UUID;
 
 @RestController
@@ -23,6 +24,16 @@ public class UserController {
     @GetMapping("/user-number")
     public int getUserNumber(){
         return userRepository.getUserCount();
+    }
+
+    @GetMapping("/typing")
+    public Set<UserModel> getTypingUsers() {
+        return userRepository.getTypingUsers();
+    }
+
+    @GetMapping("/user-list")
+    public Set<UserModel> getOnlineUsers(){
+        return userRepository.getOnlineUsers();
     }
 
 }

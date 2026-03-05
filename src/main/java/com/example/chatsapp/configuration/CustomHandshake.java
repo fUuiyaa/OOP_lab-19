@@ -10,8 +10,15 @@ import java.util.Map;
 public class CustomHandshake extends DefaultHandshakeHandler {
     @Override
     protected Principal determineUser(ServerHttpRequest request, WebSocketHandler wsHandler, Map<String, Object> attributes) {
-        // ws://localhost:8080/ws?uuid
-        String uuid = request.getURI().getQuery().split("=")[1];
+        // ws://localhost:8080/ws?uuid=<uuid>
+        String query = request.getURI().getQuery();
+        if (query == null || !query.contains("=")) {
+            throw new IllegalArgumentException("Query string must contain uuid parameter");
+        }
+        String uuid = query.split("=")[1];
+        if (uuid == null || uuid.trim().isEmpty()) {
+            throw new IllegalArgumentException("UUID parameter cannot be empty");
+        }
         return new StompPrincipal(uuid);
     }
 
